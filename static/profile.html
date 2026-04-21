@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 프로필 — PolicyVote</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header id="navbar"></header>
+
+<main class="container page">
+
+  <!-- 프로필 히어로 (JS 렌더) -->
+  <div class="profile-hero a-in" id="profile-hero">
+    <div class="p-avatar">👤</div>
+    <div class="p-username">로딩 중…</div>
+  </div>
+
+  <!-- 정보 카드 -->
+  <div class="stat-cards a-in d1" id="profile-info" style="margin-bottom:1.5rem">
+    <!-- JS 렌더 -->
+  </div>
+
+  <!-- 2열 레이아웃 -->
+  <div class="grid-2" style="gap:1.5rem;margin-bottom:1.5rem">
+
+    <!-- 성향 분석 -->
+    <div class="detail-card a-in d1">
+      <div class="dc-head"><span>🧭</span><h3>나의 정치 성향 분석</h3></div>
+      <div class="dc-body">
+        <div id="tendency-text" style="margin-bottom:1.2rem;padding:1rem;background:var(--ba-light);border-radius:var(--radius)">
+          <div class="text-muted">투표 데이터 분석 중…</div>
+        </div>
+        <div style="height:220px;position:relative">
+          <canvas id="tendency-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 카테고리별 성향 -->
+    <div class="detail-card a-in d2">
+      <div class="dc-head"><span>📊</span><h3>분야별 투표 현황</h3></div>
+      <div class="dc-body">
+        <div style="height:260px;position:relative">
+          <canvas id="category-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 투표 히스토리 + 추천 -->
+  <div class="grid-2" style="gap:1.5rem">
+
+    <!-- 투표 기록 -->
+    <div class="detail-card a-in d1">
+      <div class="dc-head">
+        <span>🗳️</span>
+        <h3>투표 기록</h3>
+        <span style="margin-left:auto;font-size:.78rem;color:var(--text-muted)">총 <strong id="total-votes">0</strong>건</span>
+      </div>
+      <div class="dc-body" id="vote-history">
+        <div class="text-muted" style="font-size:.85rem">투표 기록을 불러오는 중…</div>
+      </div>
+    </div>
+
+    <!-- 추천 법안 -->
+    <div class="detail-card a-in d2">
+      <div class="dc-head"><span>✨</span><h3>AI 맞춤 추천 법안</h3></div>
+      <div class="dc-body" id="recommendations">
+        <div class="text-muted" style="font-size:.85rem">추천 법안을 불러오는 중…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 레벨 가이드 -->
+  <div class="detail-card a-in" style="margin-top:1.5rem">
+    <div class="dc-head"><span>🏆</span><h3>레벨 가이드</h3></div>
+    <div class="dc-body">
+      <div class="grid-4" style="gap:.8rem">
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">🌱</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">새싹 시민</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.0 · 0 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">👀</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">관심 시민</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.1 · 50 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">🗳️</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">활동 시민</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.2 · 150 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">🔍</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">정책 탐구자</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.3 · 300 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">📊</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">법안 분석가</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.4 · 500 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">🏛️</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">정책 전문가</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.5 · 800 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:var(--surface-2);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">⚖️</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-dark)">시민 대표</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.6 · 1200 XP</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:linear-gradient(135deg,rgba(46,134,222,.1),rgba(91,184,245,.1));border:1px solid var(--ba-sky);border-radius:var(--radius)">
+          <div style="font-size:1.3rem">🌟</div>
+          <div style="font-weight:700;font-size:.82rem;color:var(--ba-blue)">민주주의 영웅</div>
+          <div style="font-size:.72rem;color:var(--text-muted)">Lv.10 · 5000 XP</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding:.8rem 1rem;background:var(--ba-light);border-radius:var(--radius);font-size:.82rem;color:var(--text-muted)">
+        ⚡ <strong>XP 적립 방법:</strong> 투표 (+10 XP) · 로그인 (+2 XP)
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Chatbot -->
+<button class="chatbot-fab" id="chatbot-fab">💬</button>
+<div class="chatbot-panel" id="chatbot-panel">
+  <div class="cb-header">
+    <h4>🤖 PolicyVote AI</h4>
+    <button class="cb-close" id="cb-close-btn">✕</button>
+  </div>
+  <div class="cb-messages"></div>
+  <div class="cb-input-area">
+    <input class="cb-input" id="cb-input" placeholder="정책에 대해 물어보세요…" />
+    <button class="cb-send" id="cb-send">➤</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/profile.js"></script>
+</body>
+</html>

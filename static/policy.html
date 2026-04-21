@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>법안 상세 — PolicyVote</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header id="navbar"></header>
+
+<!-- 히어로 (JS 렌더) -->
+<div class="detail-hero" id="detail-hero">
+  <div class="container">
+    <div class="d-title">법안 정보를 불러오는 중…</div>
+  </div>
+</div>
+
+<main class="container page" style="padding-top:0">
+  <div class="detail-layout" id="detail-layout">
+
+    <!-- ─ 좌측: 법안 내용 + AI 분석 + 댓글 ────── -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+      <!-- 법안 요약 -->
+      <div class="detail-card a-in">
+        <div class="dc-head"><span>📄</span><h3>법안 요약</h3></div>
+        <div class="dc-body">
+          <p id="bill-summary" style="font-size:.95rem;line-height:1.8;color:var(--text)">—</p>
+          <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--ba-light);font-size:.82rem;color:var(--text-muted)">
+            ※ 더 자세한 법안 전문은 국회 의안정보시스템에서 확인할 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 분석 -->
+      <div class="detail-card a-in d1">
+        <div class="dc-head"><span>🤖</span><h3>AI 정책 분석</h3></div>
+        <div class="dc-body">
+          <div class="ai-tabs">
+            <button class="ai-tab active" data-type="summary">3줄 요약</button>
+            <button class="ai-tab" data-type="easy">쉬운 설명</button>
+            <button class="ai-tab" data-type="pros">찬성 논리</button>
+            <button class="ai-tab" data-type="cons">반대 논리</button>
+            <button class="ai-tab" data-type="impact">사회적 영향</button>
+          </div>
+          <div class="ai-result" id="ai-result">AI 분석 결과가 여기에 표시됩니다.</div>
+          <div style="margin-top:.8rem;font-size:.75rem;color:var(--text-muted)">
+            🔒 AI 분석은 중립적 정보 제공 목적이며, 특정 정치적 입장을 지지하지 않습니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 댓글 -->
+      <div class="detail-card a-in d2">
+        <div class="dc-head"><span>💬</span><h3>시민 의견</h3></div>
+        <div class="dc-body">
+          <div id="comments-list">
+            <div class="text-muted" style="font-size:.85rem">댓글을 불러오는 중…</div>
+          </div>
+          <div class="comment-form" style="margin-top:1rem">
+            <input class="comment-input" id="comment-input" placeholder="의견을 남겨보세요 (로그인 필요)" />
+            <button class="btn btn-primary btn-sm" id="comment-submit">등록</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ 우측: 투표 패널 ─────────────────────── -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem">
+
+      <!-- 투표 차트 -->
+      <div class="detail-card a-in">
+        <div class="dc-head"><span>🗳️</span><h3>투표 현황</h3></div>
+        <div class="dc-body">
+          <div style="height:200px;position:relative">
+            <canvas id="vote-chart"></canvas>
+          </div>
+          <div class="vr-item" style="text-align:center;margin:.6rem 0;font-size:.82rem;color:var(--text-muted)" id="vote-total">총 0표</div>
+          <div class="vote-result-row">
+            <div class="vr-item agree">
+              <div class="vr-num" id="vote-agree-num">0</div>
+              <div class="vr-lbl">👍 찬성</div>
+              <div style="font-size:.72rem;color:var(--ba-green);font-weight:700" id="vote-agree-pct">0%</div>
+            </div>
+            <div class="vr-item disagree">
+              <div class="vr-num" id="vote-disagree-num">0</div>
+              <div class="vr-lbl">👎 반대</div>
+              <div style="font-size:.72rem;color:var(--ba-red);font-weight:700" id="vote-disagree-pct">0%</div>
+            </div>
+            <div class="vr-item neutral">
+              <div class="vr-num" id="vote-neutral-num">0</div>
+              <div class="vr-lbl">😐 중립</div>
+              <div style="font-size:.72rem;color:var(--ba-gray);font-weight:700" id="vote-neutral-pct">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 투표 버튼 -->
+      <div class="detail-card a-in d1">
+        <div class="dc-head"><span>✍️</span><h3>내 투표</h3></div>
+        <div class="dc-body">
+          <div class="vote-action-list">
+            <button class="va-btn agree"    data-type="agree">👍 찬성합니다</button>
+            <button class="va-btn disagree" data-type="disagree">👎 반대합니다</button>
+            <button class="va-btn neutral"  data-type="neutral">😐 중립입니다</button>
+          </div>
+          <div style="margin-top:1rem;font-size:.78rem;color:var(--text-muted);text-align:center">
+            같은 버튼을 다시 누르면 투표가 취소됩니다.<br>
+            투표 시 <span style="color:var(--ba-yellow);font-weight:700">⚡ +10 XP</span> 획득!
+          </div>
+        </div>
+      </div>
+
+      <!-- 뒤로 가기 -->
+      <a href="/" class="btn btn-ghost btn-full">← 법안 목록으로</a>
+    </div>
+
+  </div>
+</main>
+
+<!-- Chatbot -->
+<button class="chatbot-fab" id="chatbot-fab">💬</button>
+<div class="chatbot-panel" id="chatbot-panel">
+  <div class="cb-header">
+    <h4>🤖 PolicyVote AI</h4>
+    <button class="cb-close" id="cb-close-btn">✕</button>
+  </div>
+  <div class="cb-messages"></div>
+  <div class="cb-input-area">
+    <input class="cb-input" id="cb-input" placeholder="이 법안에 대해 물어보세요…" />
+    <button class="cb-send" id="cb-send">➤</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/policy.js"></script>
+</body>
+</html>

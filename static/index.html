@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolicyVote — AI 기반 참여형 정책 플랫폼</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ─ Navbar ───────────────────────────────────── -->
+<header id="navbar"></header>
+
+<!-- ─ Hero ────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">🇰🇷 대한민국 국회 법안 실시간 참여 플랫폼</div>
+  <h1>당신의 한 표가<br><span>민주주의</span>를 만듭니다</h1>
+  <p>국회 법안을 쉽게 이해하고 AI 분석과 함께 투표로 의견을 표현하세요</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="stat-bills">—</div><div class="lbl">등록 법안</div></div>
+    <div class="hero-stat"><div class="num">실시간</div><div class="lbl">AI 분석</div></div>
+    <div class="hero-stat"><div class="num">무료</div><div class="lbl">참여</div></div>
+  </div>
+
+  <!-- 검색 -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input id="search-input" class="search-input" type="text" placeholder="법안명으로 검색… (예: 청년, 환경, 교육)" />
+    <button id="search-btn" class="search-btn">검색</button>
+  </div>
+</section>
+
+<!-- ─ Main Content ────────────────────────────── -->
+<main class="container page">
+
+  <!-- 통계 카드 -->
+  <div class="stat-cards mb2">
+    <div class="stat-card a-in">
+      <div class="sc-icon blue">📋</div>
+      <div><div class="sc-num" id="stat-count">—</div><div class="sc-lbl">전체 법안</div></div>
+    </div>
+    <div class="stat-card a-in d1">
+      <div class="sc-icon green">🗳️</div>
+      <div><div class="sc-num" id="stat-votes">—</div><div class="sc-lbl">총 투표 수</div></div>
+    </div>
+    <div class="stat-card a-in d2">
+      <div class="sc-icon pink">🤖</div>
+      <div><div class="sc-num">AI</div><div class="sc-lbl">분석 지원</div></div>
+    </div>
+    <div class="stat-card a-in d3">
+      <div class="sc-icon yellow">⚡</div>
+      <div><div class="sc-num">XP</div><div class="sc-lbl">레벨 시스템</div></div>
+    </div>
+  </div>
+
+  <!-- 필터 탭 -->
+  <div class="filter-bar">
+    <button class="ftab active" data-filter="">전체</button>
+    <button class="ftab" data-filter="청년">청년</button>
+    <button class="ftab" data-filter="환경">환경</button>
+    <button class="ftab" data-filter="교육">교육</button>
+    <button class="ftab" data-filter="복지">복지</button>
+    <button class="ftab" data-filter="교통">교통</button>
+    <button class="ftab" data-filter="경제">경제</button>
+    <button class="ftab" data-filter="인공지능">AI/기술</button>
+  </div>
+
+  <!-- 섹션 헤더 -->
+  <div class="sec-header">
+    <div class="sec-title" id="section-title">법안 목록</div>
+    <span class="text-muted" id="result-count" style="font-size:.82rem"></span>
+  </div>
+
+  <!-- 법안 그리드 -->
+  <div class="grid-3" id="bills-grid">
+    <!-- JS로 렌더 -->
+  </div>
+
+  <!-- 페이지네이션 -->
+  <div class="pagination" id="pagination"></div>
+
+</main>
+
+<!-- ─ Chatbot ─────────────────────────────────── -->
+<button class="chatbot-fab" id="chatbot-fab" title="AI 챗봇">💬</button>
+<div class="chatbot-panel" id="chatbot-panel">
+  <div class="cb-header">
+    <h4>🤖 PolicyVote AI</h4>
+    <button class="cb-close" id="cb-close-btn">✕</button>
+  </div>
+  <div class="cb-messages"></div>
+  <div class="cb-input-area">
+    <input class="cb-input" id="cb-input" placeholder="법안에 대해 물어보세요…" />
+    <button class="cb-send" id="cb-send">➤</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>

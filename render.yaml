@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: policyvote
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt && python seed_data.py
+    startCommand: gunicorn app:app --workers 2 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ASSEMBLY_API_KEY
+        sync: false        # Render 대시보드에서 직접 입력
+      - key: OPENAI_API_KEY
+        sync: false        # Render 대시보드에서 직접 입력
+      - key: DATABASE_URL
+        value: sqlite:///policyvote.db

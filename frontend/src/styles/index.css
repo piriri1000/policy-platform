@@ -1,0 +1,281 @@
+/* PolicyVote - Blue Archive 스타일 게임 UI */
+
+:root {
+  --primary: #4f9cf9;
+  --primary-dark: #2563eb;
+  --primary-light: #93c5fd;
+  --secondary: #a78bfa;
+  --accent: #f472b6;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card2: #162032;
+  --bg-glass: rgba(30, 41, 59, 0.85);
+  --border: rgba(99, 140, 255, 0.2);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --font: 'Noto Sans KR', sans-serif;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(79, 156, 249, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(79, 156, 249, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(167, 139, 250, 0.06) 0%, transparent 50%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover::before { opacity: 1; }
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(99, 140, 255, 0.4);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 4px 12px rgba(79, 156, 249, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(79, 156, 249, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.btn-outline:hover { background: rgba(79, 156, 249, 0.1); }
+
+.btn-success {
+  background: linear-gradient(135deg, #059669, #34d399);
+  color: white;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+  color: white;
+}
+.btn-neutral {
+  background: linear-gradient(135deg, #4b5563, #6b7280);
+  color: white;
+}
+
+/* Category badges */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.badge-복지 { background: rgba(167, 139, 250, 0.2); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
+.badge-환경 { background: rgba(52, 211, 153, 0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+.badge-의료 { background: rgba(248, 113, 113, 0.2); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+.badge-주거 { background: rgba(251, 191, 36, 0.2); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+.badge-교육 { background: rgba(79, 156, 249, 0.2); color: #4f9cf9; border: 1px solid rgba(79,156,249,0.3); }
+.badge-노동 { background: rgba(244, 114, 182, 0.2); color: #f472b6; border: 1px solid rgba(244,114,182,0.3); }
+.badge-default { background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+
+/* XP Bar */
+.xp-bar-container {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Input */
+.input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 156, 249, 0.15); }
+.input::placeholder { color: var(--text-muted); }
+
+/* Loading spinner */
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Vote buttons */
+.vote-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.2s ease;
+  font-weight: 700;
+  font-size: 1.5rem;
+  background: var(--bg-card2);
+  color: var(--text-secondary);
+  min-width: 100px;
+}
+.vote-btn span { font-size: 0.8rem; font-weight: 500; }
+.vote-btn.active-agree { border-color: var(--success); color: var(--success); background: rgba(52,211,153,0.1); box-shadow: 0 0 15px rgba(52,211,153,0.2); }
+.vote-btn.active-disagree { border-color: var(--danger); color: var(--danger); background: rgba(248,113,113,0.1); box-shadow: 0 0 15px rgba(248,113,113,0.2); }
+.vote-btn.active-neutral { border-color: var(--text-secondary); color: var(--text-primary); background: rgba(148,163,184,0.1); }
+.vote-btn:hover { transform: scale(1.05); }
+
+/* AI section */
+.ai-card {
+  background: linear-gradient(135deg, rgba(79,156,249,0.08), rgba(167,139,250,0.08));
+  border: 1px solid rgba(79,156,249,0.2);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin-top: 0.8rem;
+}
+.ai-response {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+/* Chat */
+.chat-bubble-user {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: white;
+  border-radius: 16px 16px 4px 16px;
+  padding: 0.7rem 1rem;
+  max-width: 80%;
+  align-self: flex-end;
+}
+.chat-bubble-ai {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 16px 16px 16px 4px;
+  padding: 0.7rem 1rem;
+  max-width: 80%;
+  align-self: flex-start;
+}
+
+/* Responsive grid */
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .policy-grid { grid-template-columns: 1fr; }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.4s ease forwards; }
+
+/* Tag */
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: rgba(79,156,249,0.1);
+  color: var(--primary-light);
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+/* Section heading */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px; height: 1.1rem;
+  background: linear-gradient(var(--primary), var(--secondary));
+  border-radius: 2px;
+}
