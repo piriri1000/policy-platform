@@ -6,23 +6,28 @@ import os
 ai_bp = Blueprint('ai', __name__)
 
 
-def get_openai_client():
+def get_openrouter_client():
     try:
         from openai import OpenAI
-        return OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+        import httpx
+        return OpenAI(
+            api_key=os.getenv('OPENROUTER_API_KEY'),
+            base_url="https://openrouter.ai/api/v1",
+            http_client=httpx.Client()
+        )
     except Exception:
         return None
 
 
 def call_ai(system_prompt, user_prompt, max_tokens=1000):
-    """OpenAI API 호출 또는 더미 응답 반환"""
-    api_key = os.getenv('OPENAI_API_KEY', '')
+    """OpenRouter API 호출 또는 더미 응답 반환"""
+    api_key = os.getenv('OPENROUTER_API_KEY', '')
     
-    if api_key and api_key != 'sk-your-openai-api-key-here':
+    if api_key and api_key != 'sk-your-openrouter-api-key-here':
         try:
-            client = get_openai_client()
+            client = get_openrouter_client()
             response = client.chat.completions.create(
-                model='gpt-3.5-turbo',
+                model='meta-llama/llama-3.1-8b-instruct',
                 messages=[
                     {'role': 'system', 'content': system_prompt},
                     {'role': 'user', 'content': user_prompt}
@@ -68,7 +73,7 @@ def generate_dummy_response(prompt):
     elif '추천' in prompt:
         return "투표 기록을 바탕으로 관련 정책을 분석 중입니다."
     else:
-        return "AI 분석 결과입니다. OpenAI API 키를 설정하면 실제 분석이 제공됩니다."
+        return "AI 분석 결과입니다. OpenRouter API 키를 설정하면 실제 분석이 제공됩니다."
 
 
 @ai_bp.route('/analyze/<int:policy_id>', methods=['GET'])

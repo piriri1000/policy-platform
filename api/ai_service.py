@@ -1,6 +1,6 @@
 """
 AI 분석 서비스 모듈
-- OpenAI GPT-4o-mini 활용
+- OpenRouter AI 모델 활용 (OpenAI 호환 API)
 - DB 캐싱으로 중복 API 비용 절감
 - API 키 없을 시 더미 응답 반환
 """
@@ -66,7 +66,7 @@ DUMMY_RESPONSES = {
     "pros": "• 사회적 약자 지원 강화: 취약 계층의 생활 안정에 직접적으로 기여합니다.\n• 장기적 사회 통합 효과: 사회적 갈등을 줄이고 공동체 결속력을 강화합니다.\n• 관련 산업 활성화: 정책 시행으로 새로운 일자리와 경제 활동이 창출됩니다.",
     "cons": "• 재정 부담 증가: 새로운 복지·지원 예산 확보가 필요하여 국가 재정에 부담이 될 수 있습니다.\n• 집행 효율성 문제: 관련 인프라 및 행정 시스템 구축에 상당한 시간이 소요됩니다.\n• 부작용 우려: 예상치 못한 도덕적 해이나 시장 왜곡이 발생할 수 있습니다.",
     "impact": "단기적으로는 행정 비용 증가와 제도 시행 초기의 혼란이 예상됩니다. 장기적으로는 사회 안전망 강화와 삶의 질 향상으로 사회 전반의 생산성과 행복지수가 높아질 것으로 기대됩니다.",
-    "chat": "안녕하세요! PolicyVote AI 어시스턴트입니다. 정책에 관한 질문에 답변드리겠습니다. (실제 AI 기능은 OPENAI_API_KEY 설정 후 이용 가능합니다.)",
+    "chat": "안녕하세요! PolicyVote AI 어시스턴트입니다. 정책에 관한 질문에 답변드리겠습니다. (실제 AI 기능은 OPENROUTER_API_KEY 설정 후 이용 가능합니다.)",
 }
 
 
@@ -74,14 +74,18 @@ def _get_cache_key(analysis_type: str, bill_id: str) -> str:
     return f"{analysis_type}:{bill_id}"
 
 
-def _make_openai_client(api_key: str):
+def _make_openrouter_client(api_key: str):
     """
-    ✅ FIX: httpx.Client()를 명시적으로 주입하여
-    환경변수 프록시(HTTP_PROXY 등)가 openai 내부로 전달되며 발생하는
-    'proxies' 키워드 인자 충돌 오류를 방지합니다.
+    ✅ OpenRouter 클라이언트 생성
+    OpenRouter는 OpenAI 호환 API를 제공합니다.
+    httpx.Client()를 명시적으로 주입하여 프록시 충돌을 방지합니다.
     """
     from openai import OpenAI
-    return OpenAI(api_key=api_key, http_client=httpx.Client())
+    return OpenAI(
+        api_key=api_key,
+        base_url="https://openrouter.ai/api/v1",
+        http_client=httpx.Client()
+    )
 
 
 def analyze_bill(bill_name: str, bill_content: str, bill_id: str,
@@ -95,20 +99,20 @@ def analyze_bill(bill_name: str, bill_content: str, bill_id: str,
     if cached:
         return {"result": cached.result, "cached": True, "type": analysis_type}
 
-    api_key = current_app.config.get("OPENAI_API_KEY", "")
+    api_key = current_app.config.get("OPENROUTER_API_KEY", "")
     if not api_key:
         dummy = DUMMY_RESPONSES.get(analysis_type, "AI 분석 결과입니다.")
         return {"result": dummy, "cached": False, "dummy": True, "type": analysis_type}
 
     try:
-        client = _make_openai_client(api_key)  # ✅ FIX 적용
+        client = _make_openrouter_client(api_key)
         prompt = PROMPTS[analysis_type].format(
             bill_name=bill_name,
             bill_content=bill_content or bill_name,
             message="",
         )
         resp = client.chat.completions.create(
-            model=current_app.config["OPENAI_MODEL"],
+            model=current_app.config["OPENROUTER_MODEL"],
             messages=[{"role": "user", "content": prompt}],
             max_tokens=600,
             temperature=0.7,
@@ -123,7 +127,7 @@ def analyze_bill(bill_name: str, bill_content: str, bill_id: str,
         return {"result": result_text, "cached": False, "type": analysis_type}
 
     except Exception as e:
-        current_app.logger.error(f"OpenAI API 오류: {e}")
+        current_app.logger.error(f"OpenRouter API 오류: {e}")
         dummy = DUMMY_RESPONSES.get(analysis_type, "분석 중 오류가 발생했습니다.")
         return {"result": dummy, "cached": False, "dummy": True,
                 "error": str(e), "type": analysis_type}
@@ -131,12 +135,12 @@ def analyze_bill(bill_name: str, bill_content: str, bill_id: str,
 
 def chat_with_ai(message: str, history: list) -> dict:
     """AI 챗봇 - 정책 질문 답변"""
-    api_key = current_app.config.get("OPENAI_API_KEY", "")
+    api_key = current_app.config.get("OPENROUTER_API_KEY", "")
     if not api_key:
         return {"reply": DUMMY_RESPONSES["chat"], "dummy": True}
 
     try:
-        client = _make_openai_client(api_key)  # ✅ FIX 적용
+        client = _make_openrouter_client(api_key)
 
         system_prompt = (
             "당신은 PolicyVote 플랫폼의 AI 어시스턴트입니다. "
@@ -152,7 +156,7 @@ def chat_with_ai(message: str, history: list) -> dict:
         messages.append({"role": "user", "content": message})
 
         resp = client.chat.completions.create(
-            model=current_app.config["OPENAI_MODEL"],
+            model=current_app.config["OPENROUTER_MODEL"],
             messages=messages,
             max_tokens=500,
             temperature=0.7,

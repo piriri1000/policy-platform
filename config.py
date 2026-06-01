@@ -15,9 +15,10 @@ class Config:
     ASSEMBLY_BASE_URL = "https://open.assembly.go.kr/portal/openapi"
     ASSEMBLY_BILL_ENDPOINT = "TVBPMBILL11"
 
-    # OpenAI
-    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-    OPENAI_MODEL = "gpt-4o-mini"
+    # OpenRouter (OpenAI 호환 API)
+    OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+    OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+    OPENROUTER_MODEL = "meta-llama/llama-3.1-8b-instruct"
 
     # 캐시 설정 (초 단위)
     CACHE_TTL_BILLS = 3600          # 법안 목록: 1시간

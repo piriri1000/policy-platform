@@ -24,7 +24,7 @@ policy-platform/
 │   ├── votes.py               # 투표 (찬성/반대/중립) + XP 적립
 │   ├── comments.py            # 댓글 CRUD
 │   ├── ai_routes.py           # AI 분석 / 챗봇 / 추천
-│   ├── ai_service.py          # OpenAI 연동 + DB 캐시
+│   ├── ai_service.py          # OpenRouter 연동 + DB 캐시
 │   └── national_assembly.py   # 국회 Open API + TTL캐시 + 더미 폴백
 │
 └── static/                    # 순수 HTML/CSS/JS (Jinja2 미사용)
@@ -78,11 +78,11 @@ cp .env.example .env
 
 ```
 ASSEMBLY_API_KEY=여기에_국회_API_키_입력
-OPENAI_API_KEY=여기에_OpenAI_API_키_입력
+OPENROUTER_API_KEY=여기에_OpenRouter_API_키_입력
 ```
 
 > 🔑 국회 Open API 키 발급: https://open.assembly.go.kr
-> 🔑 OpenAI API 키 발급: https://platform.openai.com
+> 🔑 OpenRouter API 키 발급: https://openrouter.ai
 
 ### 4단계 — DB 초기화 + 더미 데이터
 
@@ -248,7 +248,7 @@ git push -u origin main
 3. 저장소 선택 후 자동 감지 (`render.yaml` 존재 시 자동 설정)
 4. **Environment Variables** 탭에서 API 키 입력:
    - `ASSEMBLY_API_KEY`
-   - `OPENAI_API_KEY`
+   - `OPENROUTER_API_KEY`
 5. **Deploy** 클릭
 
 ### 3. 환경변수 (Render 대시보드)
@@ -257,7 +257,7 @@ git push -u origin main
 |----|-----|
 | `SECRET_KEY` | 자동 생성 (render.yaml) |
 | `ASSEMBLY_API_KEY` | 국회 API 키 |
-| `OPENAI_API_KEY` | OpenAI API 키 |
+| `OPENROUTER_API_KEY` | OpenRouter API 키 |
 
 ---
 
